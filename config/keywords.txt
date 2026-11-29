@@ -1,0 +1,99 @@
+# Новость придёт, если в заголовке есть хотя бы одно из этих слов.
+# Одно слово или фраза на строку. Большие и маленькие буквы не важны.
+# Звёздочка в конце = любое окончание: bankrupt* найдёт bankruptcy и bankrupted.
+
+# Деньги и сделки
+billion*
+trillion*
+million*
+IPO
+acquisition
+acquire*
+merger
+buyout
+takeover
+stake
+deal
+valuation
+valued at
+funding
+raises
+investor
+investment
+startup
+unicorn
+
+# Люди и компании в беде и на взлёте
+CEO
+founder
+bankrupt*
+layoff*
+job cuts
+collapse
+fraud
+record high
+crash
+profit
+revenue
+earnings
+
+# Богатство и личные финансы
+richest
+rich list
+net worth
+wealth*
+salary
+salaries
+savings
+inflation
+interest rate
+tariff
+gold
+bitcoin
+
+# Имена
+Musk
+Bezos
+Buffett
+Zuckerberg
+Bill Gates
+Ambani
+Arnault
+Jensen Huang
+Altman
+
+# Компании
+Apple
+Nvidia
+Tesla
+SpaceX
+Amazon
+Google
+Microsoft
+Meta
+OpenAI
+Anthropic
+Netflix
+McDonald*
+Coca-Cola
+Nike
+Samsung
+Alibaba
+TikTok
+ByteDance
+
+# Местное
+Uzbek*
+Tashkent
+Central Asia
+
+# Для русскоязычных каналов
+миллиард*
+триллион*
+банкрот*
+сделк*
+поглощени*
+капитализаци*
+увольнени*
+Маск*
+Узбекистан*
