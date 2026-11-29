@@ -1,0 +1,30 @@
+# Источники новостей. Одна строка — один источник:
+#   Название | rss | адрес RSS-ленты
+#   Название | telegram | имя публичного канала (без @)
+# Если добавить в конец «| без фильтра», приходить будет всё, без отбора по словам.
+# Строка с # в начале не читается.
+
+Reuters | rss | https://news.google.com/rss/search?q=site:reuters.com+business+when:1d&hl=en-US&gl=US&ceid=US:en
+Bloomberg Markets | rss | https://feeds.bloomberg.com/markets/news.rss
+Bloomberg Tech | rss | https://feeds.bloomberg.com/technology/news.rss
+CNBC | rss | https://www.cnbc.com/id/100003114/device/rss/rss.html
+CNBC Business | rss | https://www.cnbc.com/id/10001147/device/rss/rss.html
+CNBC Wealth | rss | https://www.cnbc.com/id/10001054/device/rss/rss.html
+Business Insider | rss | https://feeds.businessinsider.com/custom/all
+Forbes Business | rss | https://www.forbes.com/business/feed/
+Forbes Billionaires | rss | https://news.google.com/rss/search?q=billionaire+site:forbes.com+when:1d&hl=en-US&gl=US&ceid=US:en
+Fortune | rss | https://fortune.com/feed/
+TechCrunch | rss | https://techcrunch.com/feed/
+Guardian Business | rss | https://www.theguardian.com/uk/business/rss
+
+# Быстрые Telegram-каналы
+Watcher Guru | telegram | WatcherGuru
+MarketTwits | telegram | markettwits
+
+# Reddit часто блокирует автоматические запросы: если не ответит, бот просто пропустит
+Reddit r/business | rss | https://www.reddit.com/r/business/.rss
+Reddit r/Entrepreneur | rss | https://www.reddit.com/r/Entrepreneur/.rss
+
+# Местные источники (для «узбекского угла»). Чтобы включить, уберите # в начале строки
+# Spot.uz | rss | https://www.spot.uz/ru/rss/
+# Daryo | rss | https://daryo.uz/feed/
