@@ -1,0 +1,55 @@
+# Новость с любым из этих слов не придёт. Правила те же, что в keywords.txt.
+
+# Темы, которых избегаем (реклама запрещена или строго проверяется)
+betting
+sportsbook
+casino
+gambling
+lottery
+Powerball
+alcohol
+whiskey
+whisky
+vodka
+beer
+wine
+tobacco
+cigarette*
+vape*
+vaping
+weight loss
+weight-loss
+diet
+cancer
+vaccine*
+ставки на спорт
+казино
+букмекер*
+
+# Мусор: игры, спорт, скидки
+horoscope*
+гороскоп*
+Wordle
+Quordle
+crossword
+hints and answers
+clues and answer*
+NFL
+NBA
+MLB
+NHL
+NCAA
+Premier League
+year deal
+year contract
+quarterback
+RHP
+LHP
+good deal
+Black Friday deals
+Cyber Monday deals
+best deals
+gift guide
+how to watch
+where to buy
+recipe
