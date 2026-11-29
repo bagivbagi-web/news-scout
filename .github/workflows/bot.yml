@@ -1,0 +1,40 @@
+name: Бот-разведчик
+
+on:
+  schedule:
+    # Каждые 15 минут. Время по UTC. GitHub иногда задерживает запуски.
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch: # кнопка «Run workflow» для ручного запуска
+
+permissions:
+  contents: write # чтобы бот мог сохранять список отправленного
+
+concurrency:
+  group: scout-bot # не запускать два раза одновременно
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Собрать и отправить новости
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} # пока не нужен
+        run: python3 bot.py
+
+      - name: Сохранить список отправленного
+        if: always()
+        run: |
+          [ -f data/seen.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/seen.json
+          git diff --cached --quiet && exit 0
+          git commit -m "bot: обновил список отправленного"
+          git pull --rebase
+          git push
