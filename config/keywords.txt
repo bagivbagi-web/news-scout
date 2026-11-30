@@ -1,99 +1,161 @@
-# Новость придёт, если в заголовке есть хотя бы одно из этих слов.
-# Одно слово или фраза на строку. Большие и маленькие буквы не важны.
-# Звёздочка в конце = любое окончание: bankrupt* найдёт bankruptcy и bankrupted.
+# Слова для МЕСТНЫХ источников (Spot, Gazeta, Daryo, Kun).
+# Новость получает баллы за каждое найденное в заголовке слово.
+# Приходит, если набрала не меньше «порог_местных» из settings.txt (сейчас 3).
+# [5] перед словами означает: каждое из них стоит 5 баллов.
+# Звёздочка в конце = любое окончание: штраф* найдёт «штрафы» и «штрафовать».
 
-# Деньги и сделки
-billion*
-trillion*
-million*
-IPO
-acquisition
-acquire*
-merger
-buyout
-takeover
-stake
-deal
-valuation
-valued at
-funding
-raises
-investor
-investment
-startup
-unicorn
+# ---------- Самое важное: напрямую бьёт по кошельку
+[5]
+тариф*
+подорож*
+дорожа*
+подешев*
+дешеве*
+штраф*
+зарплат*
+пенси*
+пособи*
+курс доллара
+ипотек*
+с 1 января
+с 1 февраля
+с 1 марта
+с 1 апреля
+с 1 мая
+с 1 июня
+с 1 июля
+с 1 августа
+с 1 сентября
+с 1 октября
+с 1 ноября
+с 1 декабря
+вступает в силу
+вступят в силу
+что изменится
+изменятся
+запретят
+запрещает*
+запрещено
+tarif*
+qimmatla*
+arzonla*
+jarima*
+oylik
+maosh*
+ish haqi
+pensiya*
+nafaqa*
+ipoteka*
+dollar kursi
+kuchga kir*
+nimalar o'zgar*
+taqiqlan*
 
-# Люди и компании в беде и на взлёте
-CEO
-founder
-bankrupt*
-layoff*
-job cuts
-collapse
-fraud
-record high
-crash
-profit
-revenue
-earnings
+# ---------- Важное: деньги, цены, жильё, машины, банки
+[3]
+налог*
+цена
+цены
+цену
+ценой
+ценах
+стоимост*
+доллар*
+кредит*
+вклад*
+депозит*
+банк*
+карт
+карты
+картой
+картам
+жиль*
+квартир*
+аренд*
+недвижимост*
+бензин*
+топлив*
+газа
+газ
+электроэнерг*
+отоплен*
+коммунал*
+автомобил*
+машин*
+водител*
+пошлин*
+таможн*
+золот*
+проезд*
+авиабилет*
+виза
+визы
+визу
+мигрант*
+самс*
+Uzum
+Payme
+Click
+BYD
+Chevrolet
+UzAuto
+soliq*
+narx*
+dollar*
+kredit*
+omonat*
+bank*
+karta*
+uy-joy*
+uylar*
+kvartira*
+ijara*
+benzin*
+yoqilg'i*
+gaz
+gazning
+elektr*
+issiqlik*
+avtomobil*
+mashina*
+haydovchi*
+boj*
+bojxona*
+oltin
+oltinning
+oltin narx*
+oltinni
+yo'lkira*
+aviachipta*
+viza*
+migrant*
+somsa*
 
-# Богатство и личные финансы
-richest
-rich list
-net worth
-wealth*
-salary
-salaries
-savings
-inflation
-interest rate
-tariff
-gold
-bitcoin
-
-# Имена
-Musk
-Bezos
-Buffett
-Zuckerberg
-Bill Gates
-Ambani
-Arnault
-Jensen Huang
-Altman
-
-# Компании
-Apple
-Nvidia
-Tesla
-SpaceX
-Amazon
-Google
-Microsoft
-Meta
-OpenAI
-Anthropic
-Netflix
-McDonald*
-Coca-Cola
-Nike
-Samsung
-Alibaba
-TikTok
-ByteDance
-
-# Местное
-Uzbek*
-Tashkent
-Central Asia
-
-# Для русскоязычных каналов
+# ---------- Дополнительные: по одному не проходят, нужно несколько сразу
+[1]
+миллион*
 миллиард*
 триллион*
-банкрот*
-сделк*
-поглощени*
-капитализаци*
-увольнени*
-Маск*
-Узбекистан*
+млн
+млрд
+трлн
+сум
+сумов
+бизнес*
+компани*
+инвест*
+рынок
+рынка
+завод*
+million*
+milliard*
+trillion*
+mln
+mlrd
+trln
+so'm*
+biznes*
+kompaniya*
+investitsiya*
+bozor*
+zavod*
