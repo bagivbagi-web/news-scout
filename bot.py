@@ -244,12 +244,36 @@ def collect(sources):
 
 # ---------------------------------------------------------------- перевод
 
+def google_api(text, language):
+    query = urllib.parse.urlencode({"client": "gtx", "sl": "auto", "tl": language, "dt": "t", "q": text})
+    data = json.loads(download("https://translate.googleapis.com/translate_a/single?" + query))
+    return "".join(part[0] for part in data[0] if part and part[0])
+
+
+def google_page(text, language):
+    query = urllib.parse.urlencode({"sl": "auto", "tl": language, "q": text})
+    page = download("https://translate.google.com/m?" + query).decode("utf-8", "replace")
+    return html.unescape(re.search(r'class="result-container">(.*?)</div>', page, re.DOTALL).group(1))
+
+
+def my_memory(text, language):
+    english = re.search(r"\b(the|of|to|in|for|as|on|and|with|is)\b", text, re.IGNORECASE)
+    query = urllib.parse.urlencode({"q": text[:490], "langpair": f"{'en' if english else 'uz'}|{language}"})
+    data = json.loads(download("https://api.mymemory.translated.net/get?" + query))
+    if str(data.get("responseStatus")) != "200":
+        raise ValueError("лимит MyMemory")
+    return html.unescape(data["responseData"]["translatedText"])
+
+
 class Translator:
-    """Бесплатный машинный перевод без ключа. Если сломался — шлём оригинал."""
+    """Бесплатный машинный перевод без ключа. Если один сервис отказал, пробует
+    следующий. Если отказали все — шлём оригинал."""
+
+    SERVICES = (google_api, google_page, my_memory)
 
     def __init__(self, language):
         self.language = language
-        self.errors = 0
+        self.errors = {service: 0 for service in self.SERVICES}
         self.cache = {}
 
     def __call__(self, text):
@@ -260,20 +284,22 @@ class Translator:
             return ""
         if text in self.cache:
             return self.cache[text]
-        if self.errors >= 3 or self.language.lower() in ("", "нет"):
+        if self.language.lower() in ("", "нет"):
             return ""
-        query = urllib.parse.urlencode(
-            {"client": "gtx", "sl": "auto", "tl": self.language, "dt": "t", "q": text})
-        try:
-            data = json.loads(download("https://translate.googleapis.com/translate_a/single?" + query))
-            result = "".join(part[0] for part in data[0] if part and part[0]).strip()
-            self.errors = 0
-        except Exception as error:
-            self.errors += 1
-            print(f"  перевод не сработал: {type(error).__name__}")
-            return ""
-        self.cache[text] = "" if result.lower() == text.lower() else result
-        return self.cache[text]
+        for service in self.SERVICES:
+            if self.errors[service] >= 2:  # два отказа подряд — до конца запуска не трогаем
+                continue
+            try:
+                result = service(text, self.language).strip()
+                self.errors[service] = 0
+            except Exception as error:
+                self.errors[service] += 1
+                code = getattr(error, "code", "")
+                print(f"  перевод ({service.__name__}) не сработал: {type(error).__name__} {code}")
+                continue
+            self.cache[text] = "" if result.lower() == text.lower() else result
+            return self.cache[text]
+        return ""
 
 
 # ---------------------------------------------------------------- отбор
