@@ -1244,6 +1244,54 @@
 "k": "b6d508f6cb025e67",
 "t": "VinFast gains Mexican foothold with $370 million plant deal in Latin America push",
 "ts": 1796067631
+},
+{
+"k": "c52bc282d28f26a5",
+"t": "Oil prices set for first monthly decline since June as rifts emerge at OPEC+ meeting",
+"n": "",
+"g": "мировые",
+"sent": true,
+"ts": 1796069047
+},
+{
+"k": "1939591e42885585",
+"t": "Gaz va neft işlab çiqariş qisqarişda davom etyapti, elektr işlab çiqarişda ösiş kuzatilgan",
+"n": "",
+"g": "местные",
+"sent": true,
+"ts": 1796069049
+},
+{
+"k": "ad5a4c35040bdfd2",
+"t": "Oʻzbekistonliklar banklarga qaytarmayotgan kreditlar keskin koʻpaydi",
+"n": "",
+"g": "местные",
+"sent": true,
+"ts": 1796069050
+},
+{
+"k": "afe21379823481c3",
+"t": "Как изменятся тарифы на тепловую энергию в Узбекистане с 10 декабря",
+"n": "",
+"g": "местные",
+"sent": true,
+"ts": 1796069052
+},
+{
+"k": "d600291e4145272a",
+"t": "Тарифы на отопление и горячую воду повысятся с 10 декабря",
+"n": "",
+"g": "местные",
+"sent": false,
+"ts": 1796069052
+},
+{
+"k": "0667789c930d1b86",
+"t": "Что изменится в Узбекистане с 1 декабря?",
+"n": "",
+"g": "местные",
+"sent": true,
+"ts": 1796069053
 }
 ]
 }
