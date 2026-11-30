@@ -1,0 +1,98 @@
+# Слова для МИРОВЫХ источников.
+# Приходит, если набрала не меньше «порог_мировых» из settings.txt (сейчас 4):
+# то есть одно знакомое имя (3) плюс значимое событие (1), или новость про Узбекистан.
+
+# ---------- Про нас: проходит всегда
+[5]
+Uzbek*
+Tashkent
+
+# ---------- Имена и вещи, которые знают в Узбекистане
+[3]
+Musk
+Tesla
+iPhone
+Apple
+Samsung
+Xiaomi
+Huawei
+BYD
+Chevrolet
+Google
+YouTube
+Instagram
+WhatsApp
+TikTok
+Telegram
+Durov
+ChatGPT
+OpenAI
+Zuckerberg
+Bezos
+Bill Gates
+Ronaldo
+Messi
+MrBeast
+McDonald's
+KFC
+Coca-Cola
+Pepsi
+Nike
+Adidas
+gold price*
+gold drop*
+gold falls
+gold rises
+gold hits
+oil price*
+dollar
+ruble
+
+# ---------- Значимое событие
+[1]
+ban
+bans
+banned
+block*
+price*
+billion*
+trillion*
+million*
+record*
+launch*
+unveil*
+release*
+cut
+cuts
+raise*
+hike*
+surge*
+soar*
+plunge*
+crash*
+fall*
+drop*
+rise*
+jump*
+buy*
+acquire*
+acquisition
+merger
+takeover
+deal
+lawsuit
+sue*
+fine*
+free
+pay
+paid
+fee*
+subscription
+layoff*
+shut*
+change*
+policy
+rule*
+backtrack*
+richest
+salary
