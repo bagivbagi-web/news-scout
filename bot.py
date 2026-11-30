@@ -1,11 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Бот-разведчик: собирает свежие бизнес-новости и присылает их в Telegram.
+"""Бот-разведчик: присылает в Telegram новости, интересные аудитории паблика.
 
 Обычный запуск (так его запускает GitHub):   python bot.py
 Проверка без отправки и без токена:          python bot.py --test
 
 Нужен только Python, ничего устанавливать не надо.
 Настройки лежат в папке config — менять сам код не нужно.
+
+Как отбираются новости: за каждое слово из списка новость получает баллы.
+Набрала меньше порога — не приходит. Первыми идут самые «тяжёлые».
 """
 import concurrent.futures
 import hashlib
@@ -31,14 +34,18 @@ STATE_FILE = ROOT / "data" / "seen.json"
 USER_AGENT = "Mozilla/5.0 (compatible; NewsScoutBot/1.0)"
 KEEP_DAYS = 7              # сколько дней помнить отправленные ссылки
 FIRST_RUN_LIMIT = 5        # сколько новостей прислать при самом первом запуске
-DIGEST_MAX_ITEMS = 30
-TELEGRAM_LIMIT = 3900      # у Telegram максимум 4096 знаков в сообщении
+LOCAL, WORLD = "местные", "мировые"
+KEYWORD_FILES = {LOCAL: "keywords.txt", WORLD: "keywords_world.txt"}
 
 DEFAULTS = {
-    "лимит_сообщений": "15",
-    "свежесть_часов": "6",
+    "лимит_местных": "6",
+    "лимит_мировых": "2",
+    "мировых_в_день": "5",
+    "порог_местных": "3",
+    "порог_мировых": "4",
+    "свежесть_часов": "8",
     "язык_перевода": "ru",
-    "похожесть": "0.55",
+    "похожесть": "0.3",
     "пауза": "нет",
     "ии": "нет",
 }
@@ -76,19 +83,30 @@ def read_sources():
         if len(parts) < 3 or parts[1].lower() not in ("rss", "telegram"):
             print(f"Пропускаю непонятную строку в sources.txt: {line}")
             continue
+        flags = [p.lower() for p in parts[3:]]
         sources.append({
             "name": parts[0],
             "type": parts[1].lower(),
             "address": parts[2],
-            "filter": not (len(parts) > 3 and "без фильтра" in parts[3].lower()),
+            "group": LOCAL if LOCAL in flags else WORLD,
+            "filter": "без фильтра" not in flags,
         })
     return sources
+
+
+def normalize(text):
+    """Приводит узбекский текст к одному написанию: апострофы и новая латиница."""
+    text = re.sub("[ʻʼ‘’`´]", "'", text)
+    for new, old in (("ö", "o'"), ("Ö", "O'"), ("ğ", "g'"), ("Ğ", "G'"),
+                     ("ş", "sh"), ("Ş", "Sh"), ("ç", "ch"), ("Ç", "Ch")):
+        text = text.replace(new, old)
+    return text.replace("ё", "е").replace("Ё", "Е")
 
 
 def make_pattern(words):
     """Один шаблон поиска из списка слов. Звёздочка в конце = любое окончание."""
     parts = []
-    for word in words:
+    for word in map(normalize, words):
         if word.endswith("*"):
             parts.append(re.escape(word[:-1]) + r"\w*")
         else:
@@ -96,6 +114,25 @@ def make_pattern(words):
     if not parts:
         return None
     return re.compile(r"(?<!\w)(?:" + "|".join(parts) + r")(?!\w)", re.IGNORECASE)
+
+
+def read_weighted(name):
+    """Список слов с баллами: строка [5] означает «слова ниже стоят 5 баллов»."""
+    groups, weight = {}, 3
+    for line in read_lines(name):
+        header = re.fullmatch(r"\[\D*(\d+)\D*\]", line)
+        if header:
+            weight = int(header.group(1))
+        else:
+            groups.setdefault(weight, []).append(line)
+    return [(w, make_pattern(words)) for w, words in groups.items()]
+
+
+def score(text, weighted):
+    """Сумма баллов за разные слова из списка, найденные в тексте."""
+    text = normalize(text)
+    return sum(weight * len({m.lower()[:5] for m in pattern.findall(text)})
+               for weight, pattern in weighted)
 
 
 # ---------------------------------------------------------------- сбор новостей
@@ -199,9 +236,44 @@ def collect(sources):
             print(f"  ✓ {source['name']}: {len(items)}")
             for item in items:
                 item["source"] = source["name"]
+                item["group"] = source["group"]
                 item["filter"] = source["filter"]
             results.append(items)
     return results, working
+
+
+# ---------------------------------------------------------------- перевод
+
+class Translator:
+    """Бесплатный машинный перевод без ключа. Если сломался — шлём оригинал."""
+
+    def __init__(self, language):
+        self.language = language
+        self.errors = 0
+        self.cache = {}
+
+    def __call__(self, text):
+        # Русский заголовок не трогаем: «перевод» может исказить его (сумы -> рубли).
+        russian = (len(re.findall("[а-яё]", text.lower())) > len(re.findall("[a-z]", text.lower()))
+                   and not re.search("[ўқғҳ]", text.lower()))
+        if self.language.lower() == "ru" and russian:
+            return ""
+        if text in self.cache:
+            return self.cache[text]
+        if self.errors >= 3 or self.language.lower() in ("", "нет"):
+            return ""
+        query = urllib.parse.urlencode(
+            {"client": "gtx", "sl": "auto", "tl": self.language, "dt": "t", "q": text})
+        try:
+            data = json.loads(download("https://translate.googleapis.com/translate_a/single?" + query))
+            result = "".join(part[0] for part in data[0] if part and part[0]).strip()
+            self.errors = 0
+        except Exception as error:
+            self.errors += 1
+            print(f"  перевод не сработал: {type(error).__name__}")
+            return ""
+        self.cache[text] = "" if result.lower() == text.lower() else result
+        return self.cache[text]
 
 
 # ---------------------------------------------------------------- отбор
@@ -216,76 +288,76 @@ def link_key(link):
 
 
 COMMON_WORDS = set("the and for with from that this are was its has have will after over into says "
-                   "said how why what new как что для это его она они при после из-за".split())
+                   "said how why what new как что для это его она они при после из-за том будут "
+                   "года году узбекистане узбекистана ташкенте".split())
 
 
 def words_of(title):
-    return {w for w in re.findall(r"\w+", title.lower()) if len(w) > 2 and w not in COMMON_WORDS}
+    """Основы слов заголовка (первые буквы), чтобы разные окончания не мешали."""
+    return {w[:5] for w in re.findall(r"\w+", normalize(title).lower())
+            if (len(w) > 2 or w.isdigit()) and w not in COMMON_WORDS}
 
 
 def similar(a, b, threshold):
     return bool(a and b) and len(a & b) / len(a | b) >= threshold
 
 
-def select(per_source, seen, settings, keywords, stopwords):
-    """Оставляет свежие, подходящие и ещё не отправленные новости без повторов."""
+def select(per_source, seen, settings, translate):
+    """Оставляет свежие, подходящие и ещё не отправленные новости, лучшие — первыми."""
     oldest = time.time() - number(settings, "свежесть_часов") * 3600
     threshold = number(settings, "похожесть")
+    needed = {LOCAL: number(settings, "порог_местных"), WORLD: number(settings, "порог_мировых")}
+    keywords = {group: read_weighted(name) for group, name in KEYWORD_FILES.items()}
+    stopwords = make_pattern(read_lines("stopwords.txt"))
     seen_keys = {entry["k"] for entry in seen}
-    history = [words_of(entry["t"]) for entry in seen]
-    # Берём по одной новости из каждого источника по очереди, чтобы один не забил всё.
-    queues = [sorted(items, key=lambda i: i["date"] or 0, reverse=True) for items in per_source]
-    chosen = []
-    for position in range(max((len(q) for q in queues), default=0)):
-        for queue in queues:
-            if position >= len(queue):
-                continue
-            item = queue[position]
+
+    candidates = []
+    for items in per_source:
+        for item in items:
             if item["date"] and item["date"] < oldest:
                 continue
             item["key"] = link_key(item["link"])
             if item["key"] in seen_keys:
                 continue
-            if stopwords and stopwords.search(item["text"]):
+            if stopwords and stopwords.search(normalize(item["title"])):
                 continue
-            if item["filter"] and keywords and not keywords.search(item["text"]):
+            item["score"] = score(item["title"], keywords[item["group"]])
+            if item["filter"] and item["score"] < needed[item["group"]]:
                 continue
-            item["words"] = words_of(item["title"])
-            if any(similar(item["words"], old, threshold) for old in history):
-                continue
-            twin = next((c for c in chosen if c["key"] == item["key"]
-                         or similar(item["words"], c["words"], threshold)), None)
-            if twin:
-                twin["twins"].append(item)
-                continue
-            item["twins"] = []
-            chosen.append(item)
+            candidates.append(item)
+    candidates.sort(key=lambda i: (i["score"], i["date"] or 0), reverse=True)
+
+    # Повторы ищем по русскому переводу: так склеиваются новости на разных языках.
+    history = [words_of(entry.get("n") or entry["t"]) for entry in seen]
+    chosen = []
+    for item in candidates:
+        item["translation"] = translate(item["title"])
+        item["words"] = words_of(item["translation"] or item["title"])
+        if any(similar(item["words"], old, threshold) for old in history):
+            continue
+        twin = next((c for c in chosen if c["key"] == item["key"]
+                     or similar(item["words"], c["words"], threshold)), None)
+        if twin:
+            twin["twins"].append(item)
+            continue
+        item["twins"] = []
+        chosen.append(item)
     return chosen
 
 
-# ---------------------------------------------------------------- перевод
-
-class Translator:
-    """Бесплатный машинный перевод без ключа. Если сломался — шлём оригинал."""
-
-    def __init__(self, language):
-        self.language = language
-        self.errors = 0
-
-    def __call__(self, text):
-        if self.errors >= 3 or self.language.lower() in ("", "нет"):
-            return ""
-        query = urllib.parse.urlencode(
-            {"client": "gtx", "sl": "auto", "tl": self.language, "dt": "t", "q": text})
-        try:
-            data = json.loads(download("https://translate.googleapis.com/translate_a/single?" + query))
-            result = "".join(part[0] for part in data[0] if part and part[0]).strip()
-            self.errors = 0
-        except Exception as error:
-            self.errors += 1
-            print(f"  перевод не сработал: {type(error).__name__}")
-            return ""
-        return "" if result.lower() == text.lower() else result
+def apply_limits(items, seen, settings):
+    """Не больше заданного числа новостей за запуск, мировых — ещё и за сутки."""
+    day_ago = time.time() - 86400
+    world_today = sum(1 for e in seen if e.get("g") == WORLD and e.get("sent") and e["ts"] > day_ago)
+    left = {LOCAL: int(number(settings, "лимит_местных")),
+            WORLD: max(0, min(int(number(settings, "лимит_мировых")),
+                              int(number(settings, "мировых_в_день")) - world_today))}
+    picked = []
+    for item in items:
+        if left[item["group"]] > 0:
+            left[item["group"]] -= 1
+            picked.append(item)
+    return picked
 
 
 # ---------------------------------------------------------------- Telegram
@@ -324,32 +396,18 @@ def send(token, chat_id, text, preview=True):
     return False
 
 
-def format_item(item, translation):
-    lines = [f"<b>{html.escape(item['source'])}</b>", html.escape(item["title"])]
-    if translation:
-        lines += ["", "➡️ " + html.escape(translation)]
+def format_item(item):
+    flag = "🇺🇿" if item["group"] == LOCAL else "🌍"
+    lines = [f"{flag} <b>{html.escape(item['source'])}</b>"]
+    if item.get("translation"):
+        lines += [html.escape(item["translation"]), "", f"<i>{html.escape(item['title'])}</i>"]
+    else:
+        lines.append(html.escape(item["title"]))
     if item.get("note"):  # сюда позже попадут оценка и черновик от ИИ
         lines += ["", html.escape(item["note"])]
     link = html.escape(item["link"])
     lines += ["", link if len(item["link"]) <= 150 else f'<a href="{link}">Открыть новость</a>']
     return "\n".join(lines)
-
-
-def build_digest(items, translate):
-    """Одно сообщение со списком остальных новостей. Возвращает текст и что в него вошло."""
-    lines, included, length = [], [], 80
-    for item in items[:DIGEST_MAX_ITEMS]:
-        title = translate(item["title"]) or item["title"]
-        if len(title) > 160:
-            title = title[:157] + "…"
-        visible = len(title) + len(item["source"]) + 8
-        if length + visible > TELEGRAM_LIMIT:
-            break
-        length += visible
-        lines.append(f'• <a href="{html.escape(item["link"])}">{html.escape(title)}</a>'
-                     f' — {html.escape(item["source"])}')
-        included.append(item)
-    return f"<b>Ещё новости ({len(included)})</b>\n\n" + "\n\n".join(lines), included
 
 
 # ---------------------------------------------------------------- память
@@ -367,9 +425,11 @@ def load_state():
     return [entry for entry in seen if entry.get("ts", 0) > limit], False
 
 
-def remember(seen, item):
-    for one in [item] + item.get("twins", []):
-        seen.append({"k": one["key"], "t": one["title"][:200], "ts": int(time.time())})
+def remember(seen, item, sent=True):
+    for position, one in enumerate([item] + item.get("twins", [])):
+        seen.append({"k": one["key"], "t": one["title"][:200],
+                     "n": (one.get("translation") or "")[:200], "g": one["group"],
+                     "sent": sent and position == 0, "ts": int(time.time())})
 
 
 def save_state(seen):
@@ -401,33 +461,26 @@ def main():
         return 1
 
     seen, first_run = load_state()
-    items = select(per_source, seen, settings,
-                   make_pattern(read_lines("keywords.txt")),
-                   make_pattern(read_lines("stopwords.txt")))
+    items = select(per_source, seen, settings, Translator(settings["язык_перевода"]))
     print(f"Новых подходящих новостей: {len(items)}")
 
-    limit = max(1, int(number(settings, "лимит_сообщений")))
-    extra = []
     if first_run:
-        items.sort(key=lambda i: i["date"] or 0, reverse=True)
-        singles, skipped = items[:FIRST_RUN_LIMIT], items[FIRST_RUN_LIMIT:]
+        picked, skipped = items[:FIRST_RUN_LIMIT], items[FIRST_RUN_LIMIT:]
     else:
-        skipped = []
-        if len(items) > limit:
-            singles, extra = items[:limit - 1], items[limit - 1:]
-        else:
-            singles = items
-    singles.sort(key=lambda i: i["date"] or 0)  # в чате старые выше, новые ниже
-    singles = ai.enrich(singles, settings)
-    translate = Translator(settings["язык_перевода"])
+        picked, skipped = apply_limits(items, seen, settings), []
+    picked = ai.enrich(picked, settings)
+    # В чате самая важная новость должна оказаться внизу, то есть последней.
+    picked.sort(key=lambda i: (i["score"], i["date"] or 0))
+    print(f"Отправляю: {len(picked)}")
 
     if test:
-        for item in singles:
-            print("\n" + format_item(item, translate(item["title"])))
-        if extra:
-            print("\n" + build_digest(extra, translate)[0])
-        print(f"\nПроверка: ничего не отправлено. Было бы сообщений: "
-              f"{len(singles) + bool(extra)}")
+        for item in picked:
+            print(f"\n[{item['score']} б.] " + format_item(item))
+        others = [i for i in items if i not in picked]
+        print(f"\nЕщё подходящих, но сверх лимита: {len(others)}")
+        for item in others:
+            print(f"  [{item['score']} б.] {item['source']}: {item['translation'] or item['title']}")
+        print("\nПроверка: ничего не отправлено.")
         return 0
 
     ok = True
@@ -439,20 +492,14 @@ def main():
             return 1  # память не сохраняем, чтобы первый запуск повторился
 
     try:
-        for item in singles:
-            if not send(token, chat_id, format_item(item, translate(item["title"]))):
+        for item in picked:
+            if not send(token, chat_id, format_item(item)):
                 ok = False
                 break
             remember(seen, item)
-        if ok and extra:
-            text, included = build_digest(extra, translate)
-            ok = send(token, chat_id, text, preview=False)
-            if ok:
-                for item in included:
-                    remember(seen, item)
         if ok:
             for item in skipped:  # первый запуск: старое помечаем как уже виденное
-                remember(seen, item)
+                remember(seen, item, sent=False)
     finally:
         save_state(seen)
     return 0 if ok else 1
