@@ -1,6 +1,6 @@
-# Новость с любым из этих слов не придёт. Правила те же, что в keywords.txt.
+# Новость с любым из этих слов в заголовке не придёт. Правила те же, что в keywords.txt.
 
-# Темы, которых избегаем (реклама запрещена или строго проверяется)
+# ---------- Темы, которых избегаем (реклама запрещена или строго проверяется)
 betting
 sportsbook
 casino
@@ -25,31 +25,126 @@ vaccine*
 ставки на спорт
 казино
 букмекер*
+qimor*
 
-# Мусор: игры, спорт, скидки
-horoscope*
+# ---------- Происшествия и криминал
+задержа*
+арест*
+убий*
+убил*
+погиб*
+смерт*
+насили*
+пожар*
+взрыв*
+ДТП
+вымога*
+взятк*
+подозрева*
+приговор*
+наркот*
+qo'lga olin*
+ushlandi
+hibsga*
+o'ldir*
+qotil*
+halok*
+vafot*
+yong'in*
+zo'ravon*
+pora*
+giyoh*
+
+# ---------- Политика и дипломатия
+посол*
+визит*
+переговор*
+встретил*
+встретились
+саммит*
+выборы
+выборах
+депутат*
+Украин*
+Израил*
+в Газе
+сектора Газа
+Иран*
+удар по
+elchi*
+uchrashdi
+muzokara*
+sammit*
+saylov*
+deputat*
+Ukraina*
+Isroil*
+Eron*
+war
+Iran
+Ukraine
+Israel
+Gaza
+military
+election*
+
+# ---------- Спорт, шоу, погода, реклама
+футбол*
+чемпионат*
+матч*
+турнир*
+погода
+концерт*
+певиц*
+певец
+актер*
+актрис*
 гороскоп*
+реклама
+интервью
+история партнера
+futbol*
+chempionat*
+ob-havo
+konsert*
+xonanda*
+aktyor*
+reklama
+intervyu
+дайджест
+главное за неделю
+dayjest
+hafta yakuni
+шахмат*
+shaxmat*
+партии
+partiyada
+в Китае
+Xitoyda
+horoscope*
 Wordle
 Quordle
 crossword
-hints and answers
-clues and answer*
+hints
 NFL
 NBA
 MLB
 NHL
 NCAA
 Premier League
-year deal
-year contract
 quarterback
-RHP
-LHP
-good deal
-Black Friday deals
-Cyber Monday deals
-best deals
+review
+best
+deals
 gift guide
-how to watch
+how to
 where to buy
 recipe
+episode
+season
+trailer
+movie
+Netflix
+Rotten Tomatoes
+Replay
+stocks to buy
