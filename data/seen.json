@@ -1332,6 +1332,54 @@
 "g": "местные",
 "sent": true,
 "ts": 1796101339
+},
+{
+"k": "488a57ffc6a8a30b",
+"t": "Kia Sonet dekabr oyining oxirigacha maxsus yangi yil narxida",
+"n": "Kia Sonet по специальной новогодней цене до конца декабря",
+"g": "местные",
+"sent": true,
+"ts": 1796109459
+},
+{
+"k": "c69d80409ab90ba5",
+"t": "Migrantning oʻzi kerak, oilasi kerakmasmi?",
+"n": "Нужен ли сам мигрант, а не его семья?",
+"g": "местные",
+"sent": true,
+"ts": 1796109460
+},
+{
+"k": "a575cde062dd8536",
+"t": "BYD ruli 10 soniyada yiğiladigan yöltanlamas çiqardi",
+"n": "Руль BYD отпустили за 10 секунд",
+"g": "местные",
+"sent": true,
+"ts": 1796109462
+},
+{
+"k": "8754007eb3208773",
+"t": "«Работаем с девизом на 100 лет» — в дирекции Нового Ташкента ответили на вопрос о гарантии на жилье",
+"n": "",
+"g": "местные",
+"sent": true,
+"ts": 1796109463
+},
+{
+"k": "8b482d7ee36227de",
+"t": "OpenAI struggles to close $20 billion fundraise as investor doubts grow, FT reports",
+"n": "OpenAI изо всех сил пытается закрыть сбор средств в размере 20 миллиардов долларов, поскольку сомнения инвесторов растут, сообщает FT",
+"g": "мировые",
+"sent": true,
+"ts": 1796109465
+},
+{
+"k": "b6aec6bc61be8da5",
+"t": "Uç oygaça iş haqi tölanmaydigan stajyorlik tizimini joriy etiş taklif qilinmoqda",
+"n": "Предлагается ввести систему неоплачиваемых стажировок сроком до трех месяцев.",
+"g": "местные",
+"sent": true,
+"ts": 1796109466
 }
 ]
 }
