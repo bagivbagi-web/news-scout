@@ -1548,6 +1548,14 @@
 "g": "местные",
 "sent": true,
 "ts": 1796149669
+},
+{
+"k": "aba4d53da1f33d61",
+"t": "Google fixes Authenticator bug that locked iPhone users out of their accounts",
+"n": "Google исправляет ошибку Authenticator, из-за которой пользователи iPhone не могли получить доступ к своим учетным записям",
+"g": "мировые",
+"sent": true,
+"ts": 1796157640
 }
 ]
 }
