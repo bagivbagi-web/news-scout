@@ -1404,6 +1404,38 @@
 "g": "местные",
 "sent": true,
 "ts": 1796119227
+},
+{
+"k": "41f0d9e1d3327cd8",
+"t": "Oʻzbekiston davlat qarzi uch oyda 533 mln dollarga koʻpaydi",
+"n": "Госдолг Узбекистана за три месяца увеличился на 533 миллиона долларов",
+"g": "местные",
+"sent": true,
+"ts": 1796127100
+},
+{
+"k": "f36e71cfb0cf98f6",
+"t": "UEFA “Barselona”ni jarimaga tortdi",
+"n": "УЕФА оштрафовал Барселону",
+"g": "местные",
+"sent": true,
+"ts": 1796127101
+},
+{
+"k": "ff4bf7fcb4ef26ad",
+"t": "APEX INSURANCE polislari endi Apple Wallet va Google Walletda: aksiyada BYD Yuan Up elektromobili oʻynaladi",
+"n": "Полисы APEX INSURANCE теперь в Apple Wallet и Google Wallet: в акции будет участвовать электромобиль BYD Yuan Up",
+"g": "местные",
+"sent": true,
+"ts": 1796127103
+},
+{
+"k": "952372bcc40ded44",
+"t": "Ipoteka bank OTP Group UZCARD egalari uchun 240 mln so‘mlik sovrin jamg‘armasiga ega aksiyani boshladi",
+"n": "Ипотечный банк OTP Group запустил акцию с призовым фондом 240 миллионов сумов для держателей UZCARD",
+"g": "местные",
+"sent": true,
+"ts": 1796127105
 }
 ]
 }
