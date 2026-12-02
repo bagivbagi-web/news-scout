@@ -1,0 +1,15 @@
+# Что искать на YouTube Shorts. Один запрос на строку.
+# Бот берёт самые просматриваемые ролики за последние часы (см. video_settings.txt).
+# Каждый запрос тратит 100 единиц из бесплатных 10 000 в день:
+# 10 запросов × 2 запуска = 2 000 — запас большой.
+
+how it's made factory
+satisfying machine
+amazing invention
+rare job
+expensive things
+billionaire lifestyle
+incredible engineering
+street food making
+giant machine
+skill level 1000
