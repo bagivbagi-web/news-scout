@@ -1724,6 +1724,30 @@
 "g": "местные",
 "sent": true,
 "ts": 1796212333
+},
+{
+"k": "c785c00414224774",
+"t": "Andijonda buvi va nabira ölimiga sababçi bölgan haydovçi 8 yilga qamaldi",
+"n": "Водитель, ставший виновником смерти бабушки и внучки в Андижане, приговорен к 8 годам тюремного заключения.",
+"g": "местные",
+"sent": true,
+"ts": 1796218821
+},
+{
+"k": "e31017d415bbd345",
+"t": "O‘zbekistonda dollar kursi oshdi",
+"n": "В Узбекистане курс доллара вырос.",
+"g": "местные",
+"sent": true,
+"ts": 1796218823
+},
+{
+"k": "aa9a8f1d81c11390",
+"t": "Banklarga öz mijozining kartasini töldiriş uçun komissiya oliş taqiqlanişi mumkin",
+"n": "Банкам может быть запрещено взимать комиссию за списание средств с карт своих клиентов.",
+"g": "местные",
+"sent": true,
+"ts": 1796218824
 }
 ]
 }
