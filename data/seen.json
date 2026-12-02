@@ -1580,6 +1580,30 @@
 "g": "мировые",
 "sent": true,
 "ts": 1796179028
+},
+{
+"k": "f7c63bcde7fd4f54",
+"t": "Sirdaryoda yuk maşinasiga urilgan Cobalt yonib ketdi",
+"n": "Кобальт врезался в грузовик в Сырдарье и загорелся",
+"g": "местные",
+"sent": true,
+"ts": 1796186701
+},
+{
+"k": "7ed911e333b85b4e",
+"t": "Andijonda 5 ta avtomobil ishtirokida YTH yuz berdi",
+"n": "В Андижане произошло ДТП с участием пяти автомобилей",
+"g": "местные",
+"sent": true,
+"ts": 1796186703
+},
+{
+"k": "8b55e5cfb4a46270",
+"t": "26 ta somsani musodara qilishdan to yoymachilarga kuch ishlatishgacha — soliqchilar bilan bog‘liq mojarolar",
+"n": "От конфискации 26 сомс до применения силы к разносчикам – конфликты со сборщиками налогов",
+"g": "местные",
+"sent": true,
+"ts": 1796186704
 }
 ]
 }
