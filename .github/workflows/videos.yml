@@ -1,0 +1,40 @@
+name: Поисковик роликов
+
+on:
+  schedule:
+    # 2 раза в день: 9:07 и 18:07 по Ташкенту (время в cron — по UTC)
+    - cron: "7 4,13 * * *"
+  workflow_dispatch: # кнопка «Run workflow» для ручного запуска
+
+permissions:
+  contents: write # чтобы сохранять список уже присланных роликов
+
+concurrency:
+  group: scout-bot # не мешать боту новостей сохранять файлы
+  cancel-in-progress: false
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Найти и прислать ролики
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 videos.py
+
+      - name: Сохранить список присланного
+        if: always()
+        run: |
+          [ -f data/videos_seen.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/videos_seen.json
+          git diff --cached --quiet && exit 0
+          git commit -m "videos: обновил список присланного"
+          git pull --rebase
+          git push
