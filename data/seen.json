@@ -1748,6 +1748,38 @@
 "g": "местные",
 "sent": true,
 "ts": 1796218824
+},
+{
+"k": "5eb81f125ccdaca7",
+"t": "Ozarboyjonning 100 manati dunyoda eng yaxşi banknota deb eʼtirof etildi",
+"n": "100 манатов Азербайджана признаны лучшей банкнотой в мире",
+"g": "местные",
+"sent": true,
+"ts": 1796227138
+},
+{
+"k": "e59d3b6929709ec4",
+"t": "12 dollarlik aksiyani 850 ming dollarga aylantirgan odam: Uorren Baffett qanday qilib milliarderga aylangan?",
+"n": "Человек, который превратил акцию стоимостью 12 долларов в 850 000 долларов: как Уоррен Баффет стал миллиардером?",
+"g": "местные",
+"sent": true,
+"ts": 1796227140
+},
+{
+"k": "a0405cc6ef80fef3",
+"t": "Ohangaronda 240 mln dollarlik chiqindilarni qayta ishlash zavodi qurilmoqda",
+"n": "В Охангароне строится завод по переработке мусора стоимостью 240 миллионов долларов.",
+"g": "местные",
+"sent": true,
+"ts": 1796227142
+},
+{
+"k": "8021d6076b867dbf",
+"t": "Maosh 31 mln so‘mgacha: o‘zbekistonlik haydovchilarga Yaponiyada ish taklif etilmoqda",
+"n": "Зарплата до 31 миллиона сумов: узбекским водителям предлагают работу в Японии",
+"g": "местные",
+"sent": true,
+"ts": 1796227143
 }
 ]
 }
