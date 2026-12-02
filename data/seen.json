@@ -1780,6 +1780,30 @@
 "g": "местные",
 "sent": true,
 "ts": 1796227143
+},
+{
+"k": "7e129ab73dc7b589",
+"t": "Tesla’dan bir asr avval Londonda yaratilgan elektr taksilar nega muvaffaqiyatsizlikka uchradi?",
+"n": "Почему потерпели неудачу электрические такси, созданные в Лондоне за столетие до Теслы?",
+"g": "местные",
+"sent": true,
+"ts": 1796234000
+},
+{
+"k": "cbfbfedd760a43cf",
+"t": "O‘zbekistonda elektr energiyasi ishlab chiqarish 8 foizga oshdi, import 22 foizga kamaydi",
+"n": "Производство электроэнергии в Узбекистане выросло на 8%, импорт снизился на 22%",
+"g": "местные",
+"sent": true,
+"ts": 1796234002
+},
+{
+"k": "7318c4347d60e666",
+"t": "O‘zbekistonda qiymati 50 mln dollardan ortiq bo‘lgan har bir investitsiya loyihasiga yagona mas’ul biriktiriladi",
+"n": "К каждому инвестиционному проекту в Узбекистане стоимостью более 50 миллионов долларов прикрепляется один управляющий.",
+"g": "местные",
+"sent": true,
+"ts": 1796234003
 }
 ]
 }
