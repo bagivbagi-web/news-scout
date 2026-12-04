@@ -2236,6 +2236,38 @@
 "g": "местные",
 "sent": true,
 "ts": 1796375307
+},
+{
+"k": "629d0661ec895c48",
+"t": "«Узбекнефтегаз» увеличил поставки бензина на биржу в 1,5 раза — до 6 тыс. тонн в сутки",
+"n": "",
+"g": "местные",
+"sent": true,
+"ts": 1796379942
+},
+{
+"k": "a94e73a291c5127d",
+"t": "Toshkent viloyatidagi gaz zapravkalar ishi ham vaqtinchalik cheklanishi mumkin",
+"n": "",
+"g": "местные",
+"sent": true,
+"ts": 1796379944
+},
+{
+"k": "c726755841b929d8",
+"t": "Centrum Air va galmart 40 ta yangi yil sovgʻasi, jumladan 20 ta aviachiptani oʻz ichiga olgan sovrinli oʻyin oʻtkazadi",
+"n": "Centrum Air и halmart проводят розыгрыш 40 новогодних подарков, в том числе 20 авиабилетов",
+"g": "местные",
+"sent": true,
+"ts": 1796379945
+},
+{
+"k": "18e10b5ade481fd8",
+"t": "The $200 Billion Post-Quantum Warning From OpenAI, Google, Cloudflare",
+"n": "Постквантовое предупреждение на 200 миллиардов долларов от OpenAI, Google, Cloudflare",
+"g": "мировые",
+"sent": true,
+"ts": 1796379947
 }
 ]
 }
